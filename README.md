@@ -21,5 +21,5 @@ NewsSpace — это Django-приложение для автоматизаци
 
 1. **Клонируйте репозиторий:**
    ```bash
-   git clone git@github.com:imnaur
+   git clone git@github.com imnaur 
    cd Coursework4
