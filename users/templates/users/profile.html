@@ -1,0 +1,15 @@
+{% extends 'mailing/base.html' %}
+
+{% block content %}
+<div class="col-6 mx-auto">
+    <h3>Просмотр профиля</h3>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Внести изменения изменения</button>
+        <a href="{% url 'users:profile_update' %}" class="btn btn-outline-danger">
+            Отмена
+        </a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends 'mailing/base.html' %}
+{% load my_tags %}
+
+{% block title %}Журнал попыток рассылок{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="display-6">Журнал попыток рассылок</h2>
+        <span class="badge rounded-pill bg-primary px-3">Всего: {{ attempts.count }}</span>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                <tr>
+                    <th class="ps-4">Дата и время</th>
+                    <th>Рассылка</th>
+                    <th>Статус</th>
+                    <th class="pe-4">Ответ сервера</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for attempt in object_list %}
+                <tr>
+                    <td class="ps-4">
+                        <span class="text-muted small">{{ attempt.date|date:"d.m.Y" }}</span><br>
+                        <strong>{{ attempt.date|date:"H:i" }}</strong>
+                    </td>
+                    <td>
+                        <span class="fw-bold">{{ attempt.newsletter.name }}</span>
+                    </td>
+                    <td>
+                        {% if attempt.status == 'successful' %}
+                        <span class="badge bg-success">Успешно</span>
+                        {% else %}
+                        <span class="badge bg-danger">Ошибка</span>
+                        {% endif %}
+                    </td>
+                    ass="pe-4">
+                    <code class="small text-break">{{ attempt.mail_response|default:"Нет данных" }}</code>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center py-5 text-muted">
+                        <i class="bi bi-info-circle me-2"></i>История попыток пуста
+                    </td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% include 'mailing/footer.html' %}
+{% endblock %}

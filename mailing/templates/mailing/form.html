@@ -1,0 +1,29 @@
+{% extends 'mailing/base.html' %}
+
+{% block title %}Форма для заполнения{% endblock %}
+
+{% block content %}
+
+<div class="container py-4 mb-5">
+    <div class="p-5 mb-4 bg-body-tertiary rounded-5">
+        <div class="card mb-3 box-shadow mx-auto" style="max-width: 500px;">
+            <div class="card-header mb-5">
+                <h4 class="my-0 font-weight-normal text-center">Форма для заполнения</h4>
+            </div>
+
+            <div class="card-body p-4">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+
+                    <div class="d-flex justify-content-center gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary rounded-pill px-3">Сохранить</button>
+                        <a href="{{ back_url }}" class="btn btn-secondary rounded-pill px-3">Отмена</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% include 'mailing/footer.html' %}
+{% endblock %}

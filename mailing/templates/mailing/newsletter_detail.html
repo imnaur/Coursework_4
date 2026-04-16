@@ -1,0 +1,31 @@
+{% extends 'mailing/base.html' %}
+{% load static %}
+
+{% block title %}Детали рассылки{% endblock %}
+
+{% block content %}
+
+<h2>О рассылке</h2>
+<div class="container mt-5">
+    <div class="row text-center">
+        <div class="col-md-4 col-sm-6">
+            <div class="card mb-4 box-shadow">
+                <div class="card-header">
+                    <h4 class="my-0 font-weight-normal">{{ object.message.subject }}</h4>
+                </div>
+                <div class="card-body">
+                    <h1 class="card-title pricing-card-title">{{ object.status }} </h1>
+                    <p class="mt-3 mb-2 text-start m-3">
+                        {{ object.message|truncatechars:100 }}
+                    </p>
+                    <a class="btn btn-primary" href="{% url 'mailing:newsletter_update' newsletter.pk %}" role="button">Редактировать</a>
+                    <a class="btn btn-primary" href="{% url 'mailing:newsletter_delete' newsletter.pk %}" role="button">Удалить</a>
+                    <a class="btn btn-primary" href="{% url 'mailing:newsletter_list'%}" role="button">Назад</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% include 'mailing/footer.html' %}
+{% endblock %}

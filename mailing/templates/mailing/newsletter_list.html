@@ -1,0 +1,44 @@
+{% extends 'mailing/base.html' %}
+{% load my_tags %}
+{% block title %}Список рассылок{% endblock %}
+
+{% block content %}
+<h2 class="container mt-5">Список рассылок</h2>
+<a href="{% url 'mailing:newsletter_create' %}" class="btn btn-primary my-3">Добавить рассылку</a>
+
+<div class="container">
+    <div class="row text-center">
+        {% for newsletter in object_list %}
+        <div class="col-md-4 col-sm-6">
+            <div class="card mb-4 box-shadow">
+                <div class="card-header">
+                    <h4 class="my-0 font-weight-normal">{{ newsletter.message.subject }}</h4>
+                </div>
+                <div class="card-body">
+                    <a href="{% url 'mailing:newsletter_detail' newsletter.pk %}"
+                       class="btn btn-lg btn-block btn-outline-primary w-100">
+                        Подробнее
+                    </a>
+                    <form action="{% url 'mailing:newsletter_send' newsletter.pk %}" method="post" class="mt-2">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-success w-100">Запустить сейчас</button>
+                    </form>
+                    {% if user == newsletter.owner %}
+                    <div class="mt-2">
+                        <a href="{% url 'mailing:newsletter_update' newsletter.pk %}" class="btn btn-sm btn-warning">Редактировать</a>
+                        <a href="{% url 'mailing:newsletter_delete' newsletter.pk %}" class="btn btn-sm btn-danger">Удалить</a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <h4 class="text-muted">Рассылок пока нет.</h4>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% include 'mailing/footer.html' %}
+{% endblock %}
+

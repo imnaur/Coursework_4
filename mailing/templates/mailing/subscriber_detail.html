@@ -1,0 +1,31 @@
+{% extends 'mailing/base.html' %}
+{% load static %}
+
+{% block title %}Детали получателя{% endblock %}
+
+{% block content %}
+
+<h2>О получателе</h2>
+<div class="container mt-5">
+    <div class="row text-center">
+        <div class="col-md-4 col-sm-6">
+            <div class="card mb-4 box-shadow">
+                <div class="card-header">
+                    <h4 class="my-0 font-weight-normal">{{ object.name }}</h4>
+                </div>
+                <div class="card-body">
+                    <h1 class="card-title pricing-card-title">{{ object.email }} </h1>
+                    <p class="mt-3 mb-2 text-start m-3">
+                        {{ object.comment|truncatechars:100 }}
+                    </p>
+                    <a class="btn btn-primary" href="{% url 'mailing:subscriber_update' subscriber.pk %}" role="button">Редактировать</a>
+                    <a class="btn btn-primary" href="{% url 'mailing:subscriber_delete' subscriber.pk %}" role="button">Удалить</a>
+                    <a class="btn btn-primary" href="{% url 'mailing:subscriber_list'%}" role="button">Назад</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% include 'mailing/footer.html' %}
+{% endblock %}

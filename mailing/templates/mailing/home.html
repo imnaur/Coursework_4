@@ -1,0 +1,77 @@
+{% extends 'mailing/base.html' %}
+{% load static %}
+{% block title %}Главная страница NewsSpace{% endblock %}
+
+{% block content %}
+{% include 'mailing/header.html' %}
+
+
+{% load cache %}
+{% cache 600 statistics_block %}
+<div class="container mt-5">
+    <p class="text-center fs-2 fw-bold">Панель управления NewsSpace</p>
+
+    <div class="row text-center mb-5">
+        <div class="col-md-3">
+            <div class="card border-primary shadow-sm">
+                <div class="card-body">
+                    <h5 class="text-muted">Всего рассылок</h5>
+                    <h2 class="display-4">{{ total_newsletters }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-success shadow-sm">
+                <div class="card-body">
+                    <h5 class="text-muted">Активные сейчас</h5>
+                    <h2 class="display-4">{{ active_newsletters }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-info shadow-sm">
+                <div class="card-body">
+                    <h5 class="text-muted">Клиенты</h5>
+                    <h2 class="display-4">{{ total_subscribers }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-warning shadow-sm">
+                <div class="card-body">
+                    <h5 class="text-muted">Успешных попыток</h5>
+                    <h2 class="display-4 text-success">{{ successful_attempts }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endcache %}
+    <hr>
+
+    <h3 class="text-center mb-4">Последние 5 рассылок</h3>
+    <div class="row">
+        {% for newsletter in latest_newsletters %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="my-0 font-weight-normal">{{ newsletter.message.subject }}</h5>
+                </div>
+                <div class="card-body">
+                    <p>Статус: <strong>{{ newsletter.status }}</strong></p>
+                    <p class="text-muted small">Начало: {{ newsletter.start_date|date:"d.m.Y H:i" }}</p>
+                    <a href="{% url 'mailing:newsletter_detail' newsletter.pk %}"
+                       class="btn btn-outline-primary btn-sm">Подробнее</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-center">Рассылок пока не создано.</p>
+        {% endfor %}
+    </div>
+</div>
+
+{% load cache %}
+{% cache 86400 footer %}
+{% include 'mailing/footer.html' %}
+{% endcache %}
+{% endblock %}

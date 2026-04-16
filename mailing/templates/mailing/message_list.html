@@ -1,0 +1,39 @@
+{% extends 'mailing/base.html' %}
+{% load my_tags %}
+{% block title %}Список сообщений{% endblock %}
+
+{% block content %}
+<h2>Список сообщений</h2>
+<a href="{% url 'mailing:message_create' %}" class="btn btn-primary my-3">Добавить сообщение</a>
+
+<div class="container">
+    <div class="row text-center">
+        {% for message in object_list %}
+        <div class="col-md-4 col-sm-6">
+            <div class="card mb-4 box-shadow">
+                <div class="card-header">
+                    <h4 class="my-0 font-weight-normal">{{ message.subject }}</h4>
+                </div>
+                <div class="card-body">
+                    <a href="{% url 'mailing:message_detail' message.pk %}"
+                       class="btn btn-lg btn-block btn-outline-primary w-100">
+                        Подробнее
+                    </a>
+                    {% if user == subscriber.owner %}
+                    <div class="mt-2">
+                        <a href="{% url 'mailing:message_update' message.pk %}" class="btn btn-sm btn-warning">Редактировать</a>
+                        <a href="{% url 'mailing:message_delete' message.pk %}" class="btn btn-sm btn-danger">Удалить</a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <h4 class="text-muted">Сообщений пока нет.</h4>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% include 'mailing/footer.html' %}
+{% endblock %}

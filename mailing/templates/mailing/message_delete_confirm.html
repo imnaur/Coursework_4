@@ -1,0 +1,17 @@
+<!-- message_confirm_delete.html -->
+{% extends 'mailing/base.html' %}
+
+{% block title %}Удаление сообщения{% endblock %}
+
+{% block content %}
+{% include 'mailing/header.html' %}
+<h2>Удаление сообщения</h2>
+<form method="post">
+    {% csrf_token %}
+    <p class="card-text">Действительно ли хотите удалить {{ object.subject}}?</p>
+    <div class="card-body">
+        <button type="submit" class="btn btn-primary">Удалить</button>
+        <a href="{% url 'mailing:message_list' %}" class="btn btn-secondary">Отмена</a>
+    </div>
+</form>
+{% endblock %}
